@@ -82,12 +82,30 @@ export const EVENT_CONFIG = {
       category: "Para el depto",
     },
     {
-      id: "mousepad-xl-fg-tech",
-      title: "Mousepad XL 90×40 cm FG Tech Negro",
-      priceEstimate: "~$15.999 (ref. dic. 2026)",
+      id: "molinillo-cafe-gadnic",
+      title: "Molinillo de Café Manual Gadnic Pro",
+      priceEstimate: "~$65.549 (ref. dic. 2026)",
       description:
-        "Antideslizante, lavable y gigante para teclado + mouse en el escritorio.",
-      url: "https://www.mercadolibre.com.ar/mouse-pad-xl-escritorio-gamer-oficina-90-x-40-cm-antideslizante-lavable-fg-tech-negro/p/MLA28066802?pdp_filters=item_id%3AMLA1906141699",
+        "De acero inoxidable con regulador de molienda de 36 pasos para preparar buen café.",
+      url: "https://www.gadnic.com.ar/molinillos/molinillo-de-cafe-manual-gadnic-profesional-con-regulador-de-molida",
+      category: "Café",
+    },
+    {
+      id: "mousepad-logitech-studio-70x30",
+      title: "Mousepad Logitech Studio Desk 70×30 cm Gris",
+      priceEstimate: "~$52.000 - $60.000 (ref. dic. 2026)",
+      description:
+        "Antideslizante, resistente a salpicaduras y de tela suave para todo el escritorio.",
+      url: "https://www.mercadolibre.com.ar/mouse-pad-logitech-70x30-mat-studio-desk-premium-color-gris/p/MLA24727672?pdp_filters=item_id%3AMLA3869808806",
+      category: "Setup PC",
+    },
+    {
+      id: "soporte-auriculares-escritorio",
+      title: "Soporte de Auriculares para Escritorio (tipo clamp)",
+      priceEstimate: "~$4.900 (ref. dic. 2026)",
+      description:
+        "De este estilo reforzado con prensa para colgar los auriculares en el borde de la mesa.",
+      url: "https://www.mercadolibre.com.ar/soporte-auriculares-reforzado-escritorio-mesa-stand-clamp/p/MLA2092259774?pdp_filters=item_id%3AMLA1772772310",
       category: "Setup PC",
     },
   ] satisfies GiftItem[],
