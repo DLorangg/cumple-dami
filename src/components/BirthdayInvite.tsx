@@ -7,7 +7,6 @@ import {
   CalendarPlus,
   Check,
   Code2,
-  Coffee,
   Copy,
   CreditCard,
   ExternalLink,
@@ -22,6 +21,7 @@ import {
 } from "lucide-react";
 import {
   BocaCrestIcon,
+  MateIcon,
   MinecraftCakeIcon,
   MinecraftGrassIcon,
   StardewJunimoIcon,
@@ -481,11 +481,11 @@ export default function BirthdayInvite({
         <span className="absolute right-6 top-28 hidden font-mono text-xs font-bold text-ink/15 md:block">
           &#123; ...amigos, familia &#125;
         </span>
-        <div className="absolute left-6 bottom-24 hidden opacity-35 sm:block">
-          <MinecraftGrassIcon className="h-7 w-7 rotate-[-8deg]" />
+        <div className="absolute left-6 bottom-24 hidden opacity-45 sm:block">
+          <MinecraftGrassIcon className="h-8 w-8 rotate-[-8deg]" />
         </div>
-        <div className="absolute right-8 bottom-16 hidden opacity-40 sm:block">
-          <StardewJunimoIcon className="h-7 w-7 rotate-[8deg]" />
+        <div className="absolute right-8 bottom-16 hidden opacity-45 sm:block">
+          <StardewJunimoIcon className="h-8 w-8 rotate-[8deg]" />
         </div>
       </div>
 
@@ -740,11 +740,11 @@ export default function BirthdayInvite({
                     </span>
                     {isSun ? (
                       <div className="flex items-center gap-1.5">
-                        <StardewJunimoIcon className="h-4.5 w-4.5" />
-                        <Coffee className="h-4 w-4 text-muted" aria-hidden="true" />
+                        <StardewJunimoIcon className="h-5 w-5" />
+                        <MateIcon className="h-5 w-5" />
                       </div>
                     ) : (
-                      <MinecraftCakeIcon className="h-5 w-5" />
+                      <MinecraftCakeIcon className="-mt-1 h-7 w-7" />
                     )}
                   </div>
                   <h3 className="mt-3 font-display text-base font-bold text-cobalt">
