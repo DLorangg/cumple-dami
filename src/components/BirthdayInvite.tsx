@@ -501,7 +501,7 @@ export default function BirthdayInvite({
                   fill
                   priority
                   sizes="(max-width: 640px) 224px, 248px"
-                  className="object-cover object-[50%_34%]"
+                  className="object-cover object-[50%_75%] scale-[1.18] origin-[50%_40%]"
                 />
               </div>
 
@@ -722,7 +722,7 @@ export default function BirthdayInvite({
                 </div>
                 <div>
                   <h3 className="font-display text-sm font-bold text-ink">
-                    Comida y bebida
+                    Bebida
                   </h3>
                   <p className="mt-0.5 text-sm leading-relaxed text-muted">
                     {EVENT_CONFIG.foodNote}
@@ -752,7 +752,7 @@ export default function BirthdayInvite({
             </div>
 
             <div className="mt-4 flex flex-wrap gap-1.5 border-t border-cream-dark pt-3.5">
-              {["DNI físico", "Traé tu bebida", "Comida y hielo incluidos"].map(
+              {["DNI físico", "Traé tu bebida"].map(
                 (chip) => (
                   <span
                     key={chip}
@@ -1035,7 +1035,7 @@ export default function BirthdayInvite({
                 alt={EVENT_CONFIG.photoAlt}
                 fill
                 sizes="384px"
-                className="object-cover object-[50%_34%]"
+                className="object-cover object-[50%_75%] scale-[1.18] origin-[50%_40%]"
               />
             </div>
             <p className="py-2.5 text-center font-display text-sm font-bold text-ink">

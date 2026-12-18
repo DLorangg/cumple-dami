@@ -18,7 +18,7 @@ export const EVENT_CONFIG = {
   /** Ruta pública de la foto en /public */
   photoUrl: "/foto-dami.jpg",
   photoAlt: "Foto de Dami",
-  polaroidCaption: "Dami · Centenario",
+  polaroidCaption: "Dami",
 
   /** Etiquetas del sticker en la polaroid */
   badgeDay: "9",
@@ -26,7 +26,7 @@ export const EVENT_CONFIG = {
   badgeYear: "2027",
 
   /** Textos principales del hero */
-  title: "¡Sale cumple en el camping!",
+  title: "Cumple bien petroka",
   subtitle: "Cumple de Dami · Sábado 9 de enero de 2027",
 
   /** Fechas en ISO con zona horaria Argentina (-03:00) */
@@ -54,14 +54,13 @@ export const EVENT_CONFIG = {
       time: "21:00 hs",
       title: "Cena todos juntos",
       description:
-        "Llega la familia, sale el costillar + choripanes, torta y sobremesa larga.",
+        "Llega la familia, sale la cena, torta y un juego grupal de preguntas y respuestas.",
       accent: "coral",
     },
   ] satisfies ScheduleBlock[],
 
   /** Recordatorios clave */
-  foodNote:
-    "Yo pongo toda la comida y el hielo. Cada uno tráigase lo que quiera tomar.",
+  foodNote: "Solo traé lo que quieras tomar.",
   dniNotePrefix: "Llevá ",
   dniNoteStrong: "DNI físico",
   dniNoteSuffix:
@@ -104,7 +103,7 @@ export const EVENT_CONFIG = {
   aliasBank: "Lemon Cash",
   gpuTitle: "Plan ahorro placa de video",
   gpuDescription:
-    "Plan ahorro placa de video: la mía ya pide jubilación y cualquier aporte suma un montón para cambiarla.",
+    "La mía ya pide jubilación y cualquier aporte suma un montón para cambiarla.",
 
   footerText: "¡Nos vemos el sábado 9 de enero!",
 } as const;
