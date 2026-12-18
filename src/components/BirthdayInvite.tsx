@@ -24,6 +24,7 @@ import {
   MateIcon,
   MinecraftCakeIcon,
   MinecraftGrassIcon,
+  MinecraftSteakIcon,
   StardewJunimoIcon,
 } from "@/components/DamiIcons";
 import { EVENT_CONFIG, type GiftItem } from "@/config/event";
@@ -744,7 +745,10 @@ export default function BirthdayInvite({
                         <MateIcon className="h-5 w-5" />
                       </div>
                     ) : (
-                      <MinecraftCakeIcon className="-mt-1 h-7 w-7" />
+                      <div className="flex items-center gap-1.5">
+                        <MinecraftSteakIcon className="h-5 w-5" />
+                        <MinecraftCakeIcon className="-mt-1 h-7 w-7" />
+                      </div>
                     )}
                   </div>
                   <h3 className="mt-3 font-display text-base font-bold text-cobalt">

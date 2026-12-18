@@ -50,6 +50,24 @@ export function MinecraftCakeIcon({
   );
 }
 
+export function MinecraftSteakIcon({
+  className = "h-5 w-5",
+}: {
+  className?: string;
+}) {
+  return (
+    <Image
+      src="/icons/mc-steak.png"
+      alt=""
+      width={64}
+      height={64}
+      aria-hidden="true"
+      style={{ imageRendering: "pixelated" }}
+      className={`object-contain ${className}`}
+    />
+  );
+}
+
 export function StardewJunimoIcon({
   className = "h-6 w-6",
 }: {
