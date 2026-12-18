@@ -935,7 +935,7 @@ export default function BirthdayInvite({
                             rel="noopener noreferrer"
                             className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-cream-dark bg-white px-3.5 py-2.5 text-xs font-bold text-ink transition hover:border-cobalt/40"
                           >
-                            Ver producto
+                            Ver referencia
                             <ExternalLink
                               className="h-3.5 w-3.5 text-muted"
                               aria-hidden="true"
