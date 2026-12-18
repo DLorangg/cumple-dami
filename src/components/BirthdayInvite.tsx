@@ -987,13 +987,9 @@ export default function BirthdayInvite({
               {/* Tarjeta destacada: Alias / Placa de video */}
               <article className="relative overflow-hidden rounded-3xl bg-cobalt p-5 text-white shadow-md sm:p-6">
                 <div
-                  className="pointer-events-none absolute -right-8 -top-8 flex h-28 w-28 items-end justify-start rounded-full bg-sun/25 pb-5 pl-5"
+                  className="pointer-events-none absolute -right-8 -top-8 h-28 w-28 rounded-full bg-sun/25"
                   aria-hidden="true"
-                >
-                  <span className="font-mono text-sm font-extrabold text-sun/60">
-                    &#123; &#125;
-                  </span>
-                </div>
+                />
 
                 <div className="relative z-10">
                   <div className="flex flex-wrap items-center justify-between gap-2">
