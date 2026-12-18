@@ -6,21 +6,26 @@ import {
   Calendar,
   CalendarPlus,
   Check,
+  Code2,
   Coffee,
   Copy,
   CreditCard,
   ExternalLink,
-  Flame,
   Gift,
   Heart,
   MapPin,
   Map as MapIcon,
   Navigation,
   Share2,
-  Sparkles,
   Utensils,
   X,
 } from "lucide-react";
+import {
+  BocaCrestIcon,
+  MinecraftCakeIcon,
+  MinecraftGrassIcon,
+  StardewJunimoIcon,
+} from "@/components/DamiIcons";
 import { EVENT_CONFIG, type GiftItem } from "@/config/event";
 import type { GiftStateMap } from "@/lib/gifts-store";
 
@@ -313,28 +318,37 @@ export default function BirthdayInvite({
     }
   }, [showToast]);
 
-  const launchConfetti = useCallback((originEl: HTMLElement | null) => {
-    if (!originEl) return;
-    const rect = originEl.getBoundingClientRect();
-    const cx = rect.left + rect.width / 2;
-    const cy = rect.top + rect.height / 2;
-    const colors = ["#1F51B5", "#F7C948", "#EE6C4D", "#FFFFFF", "#5FA8D3"];
+  const launchConfetti = useCallback(
+    (originEl: HTMLElement | null, customColors?: string[]) => {
+      if (!originEl) return;
+      const rect = originEl.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      const colors = customColors ?? [
+        "#1F51B5",
+        "#F7C948",
+        "#EE6C4D",
+        "#FFFFFF",
+        "#5FA8D3",
+      ];
 
-    for (let i = 0; i < 18; i++) {
-      const piece = document.createElement("span");
-      piece.className = "confetti-piece";
-      const angle = (Math.PI * 2 * i) / 18 + (Math.random() - 0.5) * 0.4;
-      const dist = 55 + Math.random() * 85;
-      piece.style.left = `${cx}px`;
-      piece.style.top = `${cy}px`;
-      piece.style.backgroundColor = colors[i % colors.length];
-      piece.style.setProperty("--tx", `${Math.cos(angle) * dist}px`);
-      piece.style.setProperty("--ty", `${Math.sin(angle) * dist - 30}px`);
-      piece.style.setProperty("--rot", `${(Math.random() - 0.5) * 540}deg`);
-      document.body.appendChild(piece);
-      setTimeout(() => piece.remove(), 1150);
-    }
-  }, []);
+      for (let i = 0; i < 18; i++) {
+        const piece = document.createElement("span");
+        piece.className = "confetti-piece";
+        const angle = (Math.PI * 2 * i) / 18 + (Math.random() - 0.5) * 0.4;
+        const dist = 55 + Math.random() * 85;
+        piece.style.left = `${cx}px`;
+        piece.style.top = `${cy}px`;
+        piece.style.backgroundColor = colors[i % colors.length];
+        piece.style.setProperty("--tx", `${Math.cos(angle) * dist}px`);
+        piece.style.setProperty("--ty", `${Math.sin(angle) * dist - 30}px`);
+        piece.style.setProperty("--rot", `${(Math.random() - 0.5) * 540}deg`);
+        document.body.appendChild(piece);
+        setTimeout(() => piece.remove(), 1150);
+      }
+    },
+    []
+  );
 
   const handleCopyAlias = useCallback(async () => {
     const alias = EVENT_CONFIG.alias;
@@ -456,6 +470,25 @@ export default function BirthdayInvite({
       <div className="bg-blob-sky" aria-hidden="true" />
       <div className="bg-blob-coral" aria-hidden="true" />
 
+      {/* Detalles sutiles flotantes (código + pixel art) en márgenes */}
+      <div
+        className="pointer-events-none fixed inset-0 z-0 overflow-hidden select-none"
+        aria-hidden="true"
+      >
+        <span className="absolute left-4 top-10 hidden font-mono text-xs font-bold text-cobalt/20 sm:block">
+          &lt;Cumple year=&#123;2027&#125; /&gt;
+        </span>
+        <span className="absolute right-6 top-28 hidden font-mono text-xs font-bold text-ink/15 md:block">
+          &#123; ...amigos, familia &#125;
+        </span>
+        <div className="absolute left-6 bottom-24 hidden opacity-35 sm:block">
+          <MinecraftGrassIcon className="h-7 w-7 rotate-[-8deg]" />
+        </div>
+        <div className="absolute right-8 bottom-16 hidden opacity-40 sm:block">
+          <StardewJunimoIcon className="h-7 w-7 rotate-[8deg]" />
+        </div>
+      </div>
+
       <main className="relative z-10 mx-auto w-full max-w-lg px-4 py-8 sm:px-6 sm:py-12">
         {/* ============================================================
             HERO CON FOTO POLAROID REAL
@@ -488,6 +521,16 @@ export default function BirthdayInvite({
               {EVENT_CONFIG.badgeYear}
             </div>
 
+            {/* Sticker Escudito de Boca en la esquina inferior derecha de la Polaroid */}
+            <div
+              className="absolute -bottom-3 -right-4 z-20 flex h-11 w-11 items-center justify-center rounded-full border-2 border-cream-dark bg-white shadow-md"
+              style={{ transform: "rotate(9deg)" }}
+              title="Boca Juniors"
+              aria-hidden="true"
+            >
+              <BocaCrestIcon className="h-7 w-7" />
+            </div>
+
             <button
               type="button"
               onClick={() => setPhotoZoomed(true)}
@@ -505,13 +548,12 @@ export default function BirthdayInvite({
                 />
               </div>
 
-              <div className="mt-2.5 flex items-center justify-between pl-4 pr-1">
+              <div className="mt-2.5 flex items-center justify-between pl-4 pr-3">
                 <span className="font-display text-xs font-bold tracking-tight text-ink">
                   {EVENT_CONFIG.polaroidCaption}
                 </span>
-                <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-cobalt">
-                  <Sparkles className="h-3 w-3" aria-hidden="true" />
-                  Cumple
+                <span className="inline-flex items-center gap-1 rounded-md bg-cobalt-soft px-1.5 py-0.5 font-mono text-[10px] font-bold text-cobalt">
+                  &lt;/&gt;
                 </span>
               </div>
             </button>
@@ -697,9 +739,12 @@ export default function BirthdayInvite({
                       {block.time}
                     </span>
                     {isSun ? (
-                      <Coffee className="h-4 w-4 text-muted" aria-hidden="true" />
+                      <div className="flex items-center gap-1.5">
+                        <StardewJunimoIcon className="h-4.5 w-4.5" />
+                        <Coffee className="h-4 w-4 text-muted" aria-hidden="true" />
+                      </div>
                     ) : (
-                      <Flame className="h-4 w-4 text-coral" aria-hidden="true" />
+                      <MinecraftCakeIcon className="h-5 w-5" />
                     )}
                   </div>
                   <h3 className="mt-3 font-display text-base font-bold text-cobalt">
@@ -784,10 +829,15 @@ export default function BirthdayInvite({
         >
           <div className="rounded-3xl border border-cream-dark bg-white/90 p-5 shadow-sm backdrop-blur-sm sm:p-6">
             <div className="text-center">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-cobalt-soft px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider text-cobalt">
-                <Gift className="h-3.5 w-3.5" aria-hidden="true" />
-                Opcional
-              </span>
+              <div className="inline-flex flex-wrap items-center justify-center gap-2">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-cobalt-soft px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider text-cobalt">
+                  <Gift className="h-3.5 w-3.5" aria-hidden="true" />
+                  Opcional
+                </span>
+                <span className="rounded-full border border-cream-dark bg-cream px-2.5 py-0.5 font-mono text-[10px] font-semibold text-muted">
+                  {"// wishlist.json"}
+                </span>
+              </div>
               <h2
                 id="wishlist-title"
                 className="mt-2.5 font-display text-2xl font-extrabold text-ink"
@@ -937,14 +987,24 @@ export default function BirthdayInvite({
               {/* Tarjeta destacada: Alias / Placa de video */}
               <article className="relative overflow-hidden rounded-3xl bg-cobalt p-5 text-white shadow-md sm:p-6">
                 <div
-                  className="pointer-events-none absolute -right-8 -top-8 h-28 w-28 rounded-full bg-sun/25"
+                  className="pointer-events-none absolute -right-8 -top-8 flex h-28 w-28 items-end justify-start rounded-full bg-sun/25 pb-5 pl-5"
                   aria-hidden="true"
-                />
+                >
+                  <span className="font-mono text-sm font-extrabold text-sun/60">
+                    &#123; &#125;
+                  </span>
+                </div>
 
                 <div className="relative z-10">
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-sun px-3 py-0.5 text-[11px] font-extrabold uppercase tracking-wider text-ink">
-                    Aporte libre
-                  </span>
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-sun px-3 py-0.5 text-[11px] font-extrabold uppercase tracking-wider text-ink">
+                      Aporte libre
+                    </span>
+                    <span className="inline-flex items-center gap-1 rounded-full bg-white/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-sun">
+                      <Code2 className="h-3 w-3" aria-hidden="true" />
+                      gpu.fps++
+                    </span>
+                  </div>
                   <h3 className="mt-2.5 font-display text-xl font-extrabold text-white">
                     {EVENT_CONFIG.gpuTitle}
                   </h3>
@@ -995,6 +1055,57 @@ export default function BirthdayInvite({
         </section>
 
         <footer className="mt-10 text-center">
+          <div className="mb-3 flex items-center justify-center gap-2.5">
+            <button
+              type="button"
+              onClick={(e) => {
+                launchConfetti(e.currentTarget, ["#153E90", "#F7C948", "#FFFFFF"]);
+                showToast("¡Dale Boca! 💙💛");
+              }}
+              title="Boca Juniors"
+              aria-label="Boca Juniors"
+              className="flex h-9 w-9 items-center justify-center rounded-xl border border-cream-dark bg-white shadow-xs transition hover:-translate-y-0.5 hover:border-cobalt/40 active:scale-95"
+            >
+              <BocaCrestIcon className="h-5 w-5" />
+            </button>
+            <button
+              type="button"
+              onClick={(e) => {
+                launchConfetti(e.currentTarget, ["#1F51B5", "#5FA8D3", "#F7C948"]);
+                showToast("console.log('¡Sale cumple!');");
+              }}
+              title="Programación"
+              aria-label="Programación"
+              className="flex h-9 w-9 items-center justify-center rounded-xl border border-cream-dark bg-white font-mono text-xs font-extrabold text-cobalt shadow-xs transition hover:-translate-y-0.5 hover:border-cobalt/40 active:scale-95"
+            >
+              &lt;/&gt;
+            </button>
+            <button
+              type="button"
+              onClick={(e) => {
+                launchConfetti(e.currentTarget, ["#63AA39", "#79C447", "#7B502A"]);
+                showToast("Modo creativo activado ⛏️");
+              }}
+              title="Minecraft"
+              aria-label="Minecraft"
+              className="flex h-9 w-9 items-center justify-center rounded-xl border border-cream-dark bg-white shadow-xs transition hover:-translate-y-0.5 hover:border-cobalt/40 active:scale-95"
+            >
+              <MinecraftGrassIcon className="h-5 w-5" />
+            </button>
+            <button
+              type="button"
+              onClick={(e) => {
+                launchConfetti(e.currentTarget, ["#77D14E", "#F7C948", "#9B5DE5"]);
+                showToast("¡Un Junimo te espera en el quincho! 🌟");
+              }}
+              title="Stardew Valley"
+              aria-label="Stardew Valley"
+              className="flex h-9 w-9 items-center justify-center rounded-xl border border-cream-dark bg-white shadow-xs transition hover:-translate-y-0.5 hover:border-cobalt/40 active:scale-95"
+            >
+              <StardewJunimoIcon className="h-5 w-5" />
+            </button>
+          </div>
+
           <p className="font-display text-sm font-bold text-cobalt">
             {EVENT_CONFIG.footerText}
           </p>
